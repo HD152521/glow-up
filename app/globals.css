@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+/* ---------- 테마 토큰: 아침(dawn) / 밤(night) ---------- */
+:root,
+[data-theme="dawn"] {
+  --bg: #faf6f5;
+  --surface: #ffffff;
+  --surface-2: #f5eff0;
+  --border: #eee5e7;
+  --text: #221a26;
+  --muted: #8d8090;
+  --accent: #ec5a86;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(236, 90, 134, 0.1);
+  --accent-2: #8b6cf6;
+  --ok: #12a37c;
+  --ok-soft: rgba(18, 163, 124, 0.1);
+  --track: #f1e7e9;
+  --ring: #ec5a86;
+  --grad: linear-gradient(140deg, #ffb48c 0%, #ff7fa7 46%, #9a7bf7 100%);
+  --tile-letter: linear-gradient(150deg, #efe9ff 0%, #f8ecff 100%);
+  --tile-urge: linear-gradient(150deg, #ffe7e5 0%, #fff0e2 100%);
+  --tile-ink: #2b2032;
+  --shadow: 0 1px 2px rgba(60, 20, 40, 0.04), 0 8px 24px -12px rgba(60, 20, 40, 0.14);
+  --tabbar: rgba(255, 255, 255, 0.86);
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --bg: #0f0b19;
+  --surface: #1a1427;
+  --surface-2: #231b35;
+  --border: #2d2443;
+  --text: #f7f2ff;
+  --muted: #a69bbd;
+  --accent: #ff8cb0;
+  --accent-ink: #2a0f1f;
+  --accent-soft: rgba(255, 140, 176, 0.13);
+  --accent-2: #b9a6ff;
+  --ok: #5ce3c4;
+  --ok-soft: rgba(92, 227, 196, 0.12);
+  --track: #2a2140;
+  --ring: #ff8cb0;
+  --grad: linear-gradient(140deg, #c2557a 0%, #7a3fbf 55%, #34237a 100%);
+  --tile-letter: linear-gradient(150deg, #2a2148 0%, #321f45 100%);
+  --tile-urge: linear-gradient(150deg, #3a1e33 0%, #3a2526 100%);
+  --tile-ink: #f7f2ff;
+  --shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.7);
+  --tabbar: rgba(26, 20, 39, 0.86);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-track: var(--track);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  background: var(--grad);
+  color: #fff;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.grad-fill {
+  background: var(--grad);
+}
+
+.section-title {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.switch {
+  position: relative;
+  width: 3rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--track);
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+.switch[aria-checked="true"] {
+  background: var(--accent);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(1.25rem);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.sheet-panel:focus,
+.sheet-panel:focus-visible {
+  outline: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  padding: 0 1.15rem;
+  font-weight: 650;
+  font-size: 15px;
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn-primary {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(236, 90, 134, 0.7);
+}
+.btn-danger {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-grad {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(236, 90, 134, 0.7);
+}
+.btn-white {
+  background: #fff;
+  color: #2b1430;
+}
+.btn-soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.btn-ghost {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 0.75rem 1rem;
+  font-size: 16px;
+  color: var(--text);
+}
+.field::placeholder {
+  color: color-mix(in srgb, var(--muted) 75%, transparent);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- 바텀시트형 다이얼로그 ---------- */
+dialog.sheet {
+  margin: auto;
+  width: min(100% - 2rem, 30rem);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+dialog.sheet::backdrop {
+  background: rgba(20, 8, 30, 0.45);
+  backdrop-filter: blur(4px);
+}
+dialog.sheet[open] {
+  animation: sheet-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@media (max-width: 639px) {
+  dialog.sheet {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---------- 작은 연출 ---------- */
+.fade-up {
+  animation: fade-up 0.5s ease both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.pop {
+  animation: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.18);
+  }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-100%);
+  animation: shine 3s ease-in-out infinite;
+}
+@keyframes shine {
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* 편지 날려 보내기 */
+.release-plane {
+  animation: release-plane 1.8s cubic-bezier(0.5, 0, 0.6, 1) forwards;
+}
+@keyframes release-plane {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-10px, 6px) rotate(-4deg) scale(0.9);
+  }
+  100% {
+    transform: translate(140%, -160%) rotate(18deg) scale(0.15);
+    opacity: 0;
+  }
+}
+.release-fire {
+  animation: release-fire 1.8s ease-in forwards;
+  transform-origin: bottom center;
+}
+@keyframes release-fire {
+  0% {
+    filter: none;
+    opacity: 1;
+  }
+  40% {
+    filter: sepia(1) saturate(3) hue-rotate(-20deg) brightness(0.9);
+    transform: scaleY(0.95);
+  }
+  100% {
+    filter: sepia(1) saturate(4) brightness(0.2) blur(6px);
+    transform: scaleY(0.05) translateY(40px);
+    opacity: 0;
+  }
+}
+.release-bubble {
+  animation: release-bubble 1.8s ease-in-out forwards;
+}
+@keyframes release-bubble {
+  0% {
+    transform: none;
+    border-radius: 1rem;
+    opacity: 1;
+  }
+  45% {
+    transform: scale(0.55);
+    border-radius: 999px;
+  }
+  100% {
+    transform: translateY(-220%) scale(0.2);
+    border-radius: 999px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .release-plane,
+  .release-fire,
+  .release-bubble {
+    animation: fade-out 0.6s ease forwards !important;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
